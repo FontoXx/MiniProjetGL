@@ -10,11 +10,12 @@ import java.util.List;
 
 public class EntrepriseManager implements Sujet {
     private static EntrepriseManager instance;
-    private List<Observateur> observateurs =  new ArrayList<>();
+    private List<Observateur> observateurs = new ArrayList<>();
     private List<Employe> employes = new ArrayList<>();
     private List<Departement> departements = new ArrayList<>();
 
-    private EntrepriseManager() {}
+    private EntrepriseManager() {
+    }
 
     public static EntrepriseManager getInstance() {
         if (instance == null) {
@@ -22,7 +23,6 @@ public class EntrepriseManager implements Sujet {
         }
         return instance;
     }
-
 
     @Override
     public void ajouterObservateur(Observateur o) {
@@ -51,11 +51,45 @@ public class EntrepriseManager implements Sujet {
         notifierVue();
     }
 
-    public List<Employe> getEmployes()  {
+    public void supprimerDepartement(Departement d) {
+        departements.remove(d);
+        notifierVue();
+    }
+
+    public List<Employe> getEmployes() {
         return employes;
     }
 
     public List<Departement> getDepartements() {
         return departements;
+    }
+
+    public Departement rechercherDepartement(String nom) {
+        for (Departement d : departements) {
+            if (d.getNomDepartement().equals(nom)) {
+                return d;
+            }
+            Departement found = rechercherDansSousDepartements(d, nom);
+            if (found != null) {
+                return found;
+            }
+        }
+        return null;
+    }
+
+    private Departement rechercherDansSousDepartements(Departement dept, String nom) {
+        for (Patterns.Composition.Structure s : dept.getSousDepartements()) {
+            if (s instanceof Departement) {
+                Departement d = (Departement) s;
+                if (d.getNomDepartement().equals(nom)) {
+                    return d;
+                }
+                Departement found = rechercherDansSousDepartements(d, nom);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 }

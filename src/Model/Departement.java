@@ -9,7 +9,6 @@ public class Departement implements Structure {
     private String NomDepartement;
     private List<Structure> sousDepartements = new ArrayList<>();
 
-
     public Departement(String nomDepartement) {
         this.NomDepartement = nomDepartement;
     }
@@ -26,19 +25,22 @@ public class Departement implements Structure {
         sousDepartements.add(s);
     }
 
+    public List<Structure> getSousDepartements() {
+        return sousDepartements;
+    }
+
     public void supprimer(Structure s) {
         sousDepartements.remove(s);
     }
 
-
     @Override
-    public void afficher() {
-        System.out.println("Département : " + getNomDepartement());
+    public void afficher(int level) {
+        StringBuilder tab = new StringBuilder();
+        for (int i = 0; i < level; i++)
+            tab.append("\t");
+        System.out.println(tab.toString() + "Département : " + getNomDepartement());
         for (Structure s : sousDepartements) {
-            s.afficher();
+            s.afficher(level + 1);
         }
     }
 }
-
-
-

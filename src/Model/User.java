@@ -1,9 +1,6 @@
 package Model;
 
-
-import Model.Role.RoleType;
-
-import javax.management.relation.Role;
+import Model.Enum.RoleType;
 
 public class User {
     private int id;
@@ -12,7 +9,7 @@ public class User {
     private String email;
     private RoleType role;
 
-    public User(int id, String username, String password, String email) {
+    public User(int id, String username, String password, String email, RoleType role) {
         this.id = id;
         this.username = username;
         this.password = password;
@@ -43,6 +40,7 @@ public class User {
     public void setId(int id) {
         this.id = id;
     }
+
     public void setRole(RoleType role) {
         this.role = role;
     }
